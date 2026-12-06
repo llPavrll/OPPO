@@ -12,4 +12,6 @@ add_executable(lab1
         src/real_estate_parser.h
         src/date_filter.cpp
         src/date_filter.h
+        src/sort_estates.cpp
+        src/sort_estates.h
 )
