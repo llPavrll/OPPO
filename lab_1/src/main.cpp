@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "date_filter.h"
 #include "real_estate.h"
 #include "real_estate_parser.h"
 #include "sort_estates.h"
@@ -32,7 +33,8 @@ void PrintEstates(const std::vector<RealEstate>& estates) {
 
 void PrintMenu() {
   std::cout << "\n1. Показать все\n"
-            << "2. Сортировка по цене\n"
+            << "2. Фильтр по датам\n"
+            << "3. Сортировка по цене\n"
             << "0. Выход\n"
             << "Выбор: ";
 }
@@ -48,13 +50,15 @@ int ReadChoice() {
   return choice;
 }
 
-// Выполняет пункт меню. Возвращает false, если нужно выйти.
 bool HandleChoice(int choice, std::vector<RealEstate>& estates) {
   switch (choice) {
     case 1:
       PrintEstates(estates);
       return true;
     case 2:
+      RunDateFilter(estates);
+      return true;
+    case 3:
       SortByCost(estates);
       PrintEstates(estates);
       return true;
