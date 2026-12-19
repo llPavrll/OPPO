@@ -2,9 +2,18 @@
 
 #include <format>
 
+#include "errors.h"
+
 RealEstate::RealEstate(const std::string& owner,
                        std::chrono::year_month_day date, unsigned long cost)
-    : owner_(owner), date_(date), cost_(cost) {}
+    : owner_(owner), date_(date), cost_(cost) {
+  if (owner_.find_first_not_of(" \t") == std::string::npos) {
+    throw ValidationError("Владелец не может быть пустым");
+  }
+  if (!date_.ok()) {
+    throw ValidationError("Некорректная дата");
+  }
+}
 
 RealEstate::RealEstate(const std::string& owner, int year, int month, int day,
                        unsigned long cost)
